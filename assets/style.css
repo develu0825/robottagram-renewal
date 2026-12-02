@@ -419,7 +419,7 @@ h1.title,.phero h1,.sec h2,.story h2,.final h2,.mani .big,.cc .nm,.stat .n,.moda
 
 
 /* ===== CINEMA HERO (photo bg + dark overlay + animated wordmark) ===== */
-.hero-cinema{position:relative;height:100vh;height:100dvh;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden}
+.hero-cinema{position:relative;height:100vh;height:100dvh;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;background:#0d0e13}
 .hero-cinema .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:heroZoom 14s ease-out forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero-cinema .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,.52),rgba(8,8,12,.74))}
@@ -457,12 +457,12 @@ body.top-dark header:not(.scrolled) .burger i{background:#fff}
 
 
 /* ===== cinema hero: logo image + photo slideshow ===== */
-.hero-cinema .slides{position:absolute;inset:0;z-index:0}
-.hero-cinema .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slideShow 24s infinite;will-change:opacity}
+.hero-cinema .slides{position:absolute;inset:0;z-index:0;background:#0d0e13}
+.hero-cinema .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slideShow 28s infinite;animation-timing-function:ease-in-out;will-change:opacity}
 .hero-cinema .slides img:nth-child(1){animation-delay:0s}
-.hero-cinema .slides img:nth-child(2){animation-delay:6s}
-.hero-cinema .slides img:nth-child(3){animation-delay:12s}
-.hero-cinema .slides img:nth-child(4){animation-delay:18s}
-@keyframes slideShow{0%{opacity:0}2%{opacity:1}23%{opacity:1}27%{opacity:0}100%{opacity:0}}
-.hero-logo{display:block;width:min(84vw,720px);height:auto;margin:0 auto;opacity:0;transform:translateY(16px);animation:hcUp 1s .25s var(--ease) forwards;-webkit-user-drag:none}
+.hero-cinema .slides img:nth-child(2){animation-delay:7s}
+.hero-cinema .slides img:nth-child(3){animation-delay:14s}
+.hero-cinema .slides img:nth-child(4){animation-delay:21s}
+@keyframes slideShow{0%{opacity:0}6%{opacity:1}22%{opacity:1}28%{opacity:0}100%{opacity:0}}
+.hero-logo{display:block;width:min(92vw,920px);height:auto;margin:0 auto;opacity:0;transform:translateY(16px);animation:hcUp 1s .25s var(--ease) forwards;-webkit-user-drag:none}
 @media(prefers-reduced-motion:reduce){.hero-cinema .slides img{animation:none}.hero-cinema .slides img:first-child{opacity:1}.hero-logo{opacity:1;transform:none;animation:none}}
