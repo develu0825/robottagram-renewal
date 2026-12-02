@@ -1,8 +1,13 @@
 # build/temp
 *.b64
 *.tmp
+_build_pages.py
 .playwright-mcp/
 .omc/
+*-preview.png
 
-# reference image (not for distribution)
+# design reference images (not for distribution)
 docs/proposal/제안서 디자인.jpg
+docs/proposal/사이트 디자인1.jpg
+docs/proposal/사이트 디자인2.jpg
+docs/proposal/사이트 디자인3.jpg
