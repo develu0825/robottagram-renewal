@@ -476,3 +476,24 @@ body.top-dark header:not(.scrolled) .burger i{background:#fff}
   .modal .frow{grid-template-columns:1fr}
   .modal .panel{padding:30px 22px 26px}
 }
+
+
+/* ===== achievements: stagger reveal + key-point pop ===== */
+.stg.reveal{opacity:1;transform:none}
+.stg .stat,.stg .chip{opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.stg.in .stat,.stg.in .chip{opacity:1;transform:none}
+.stg.in .stat:nth-child(1){transition-delay:.05s}
+.stg.in .stat:nth-child(2){transition-delay:.13s}
+.stg.in .stat:nth-child(3){transition-delay:.21s}
+.stg.in .stat:nth-child(4){transition-delay:.29s}
+.stg.in .chip:nth-child(1){transition-delay:.12s}
+.stg.in .chip:nth-child(2){transition-delay:.18s}
+.stg.in .chip:nth-child(3){transition-delay:.24s}
+.stg.in .chip:nth-child(4){transition-delay:.30s}
+.stg .stat .n b{display:inline-block;opacity:0;transform:scale(.5)}
+.stg.in .stat:nth-child(1) .n b{animation:statPop .55s .30s var(--ease) forwards}
+.stg.in .stat:nth-child(2) .n b{animation:statPop .55s .38s var(--ease) forwards}
+.stg.in .stat:nth-child(3) .n b{animation:statPop .55s .46s var(--ease) forwards}
+.stg.in .stat:nth-child(4) .n b{animation:statPop .55s .54s var(--ease) forwards}
+@keyframes statPop{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.stg .stat,.stg .chip,.stg .stat .n b{opacity:1!important;transform:none!important;animation:none!important}}
