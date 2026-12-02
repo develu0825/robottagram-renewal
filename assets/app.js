@@ -24,6 +24,8 @@
     track.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   }
 
+  document.querySelectorAll('.rows .row').forEach(function(r){r.addEventListener('click',function(){location.href='curriculum.html';});});
+
   // ===== trial modal =====
   var times='';['13:00','14:00','15:00','16:00','17:00','18:00'].forEach(function(t){times+='<option>'+t+'</option>';});
   var courses='';['잘 모르겠어요 / 상담 후 결정','주니어 로봇','시니어 로봇','파이썬','포트폴리오'].forEach(function(c){courses+='<option>'+c+'</option>';});
