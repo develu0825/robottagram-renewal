@@ -1,14 +1,10 @@
 /* ===== ROBOTTAGRAM shared styles ===== */
-@font-face{font-family:"GmarketSans";font-weight:300;font-display:swap;src:url(fonts/GmarketSansLight.woff2) format("woff2")}
-@font-face{font-family:"GmarketSans";font-weight:500;font-display:swap;src:url(fonts/GmarketSansMedium.woff2) format("woff2")}
-@font-face{font-family:"GmarketSans";font-weight:700;font-display:swap;src:url(fonts/GmarketSansBold.woff2) format("woff2")}
-
 :root{
   --paper:#F4F3F1;--paper2:#ECEAE6;--ink:#0C0C0D;--ink-soft:#2C2C2E;
   --red:#E8110F;--grey:#8B8A86;--line:#DED9CF;--line-dk:#2A2A2C;
-  --maxw:1240px;--ease:cubic-bezier(.22,1,.36,1);
+  --maxw:1680px;--ease:cubic-bezier(.22,1,.36,1);
   --red-deep:#B2150F;--red-soft:rgba(232,17,15,.10);--hair:rgba(232,17,15,.16);
-  --head:"GmarketSans","Pretendard Variable",Pretendard,sans-serif;
+  --head:"Pretendard Variable",Pretendard,-apple-system,sans-serif;
   --body:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -19,8 +15,8 @@ body{font-family:var(--body);background:var(--paper);color:var(--ink-soft);
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 ::selection{background:rgba(232,17,15,.12);color:var(--ink)}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
-h1,h2,h3,h4{font-family:var(--head);color:var(--ink);font-weight:700;letter-spacing:-.01em;line-height:1.14;text-wrap:balance}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(22px,4.4vw,88px)}
+h1,h2,h3,h4{font-family:var(--head);color:var(--ink);font-weight:700;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
 .eyebrow,.lab{font-family:var(--head)}
 :focus-visible{outline:2.5px solid var(--red);outline-offset:3px}
 
@@ -81,7 +77,7 @@ body.menu .drawer{clip-path:inset(0 0 0 0)}
 .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
 .hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
 .hero .eyebrow::before{content:"";width:32px;height:1.5px;background:var(--red)}
-h1.title{font-size:clamp(2.7rem,6.4vw,5.4rem);font-weight:700;line-height:1.04;letter-spacing:-.02em}
+h1.title{font-size:clamp(2.8rem,6.6vw,6rem);font-weight:800;line-height:1.0;letter-spacing:-.04em}
 h1.title .r{color:var(--red)}
 .reveal-line{display:block;overflow:hidden;padding-bottom:.04em}
 .reveal-line>span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
@@ -102,7 +98,7 @@ h1.title .r{color:var(--red)}
 .phero{padding:150px 0 54px;border-bottom:1px solid var(--line)}
 .phero .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .phero .eyebrow::before{content:"";width:30px;height:1.5px;background:var(--red)}
-.phero h1{font-size:clamp(2.3rem,5.4vw,4.2rem);font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.phero h1{font-size:clamp(2.4rem,5.6vw,4.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.0}
 .phero h1 .r{color:var(--red)}
 .phero p{margin-top:22px;max-width:34em;font-size:1.06rem;color:var(--ink-soft)}
 .crumb{font-family:var(--head);font-size:.76rem;font-weight:500;letter-spacing:.08em;color:var(--grey);margin-bottom:26px;text-transform:uppercase}
@@ -111,13 +107,13 @@ h1.title .r{color:var(--red)}
 /* marquee */
 .marq{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;margin-top:28px}
 .marq .t{display:inline-flex;gap:46px;align-items:center;animation:mv 30s linear infinite}
-.marq .t span{font-family:var(--head);font-size:1.05rem;font-weight:700;letter-spacing:.02em;color:var(--ink);display:inline-flex;align-items:center;gap:46px}
+.marq .t span{font-family:var(--head);font-size:1.05rem;font-weight:600;letter-spacing:.02em;color:var(--ink);display:inline-flex;align-items:center;gap:46px}
 .marq .t span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--red-deep)}
 @keyframes mv{to{transform:translateX(-50%)}}
 
 /* sections */
 section.sec{padding:clamp(76px,10vw,140px) 0}
-.sec h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:-.015em}
+.sec h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;letter-spacing:-.03em}
 .mani .big{font-size:clamp(1.7rem,4vw,3.1rem);font-weight:700;line-height:1.24;letter-spacing:-.015em;max-width:18em}
 .mani .big .r{color:var(--red)}.mani .big .mut{color:var(--grey)}
 
@@ -127,7 +123,7 @@ section.sec{padding:clamp(76px,10vw,140px) 0}
 .story::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,12,.92),rgba(7,8,12,.55) 60%,rgba(7,8,12,.3))}
 .story .in{position:relative;z-index:2;padding:clamp(86px,12vw,150px) 0}
 .story .lab,.story h2{color:#fff}
-.story h2{font-size:clamp(2rem,5vw,3.8rem);font-weight:700;letter-spacing:-.02em;line-height:1.08;max-width:13em}
+.story h2{font-size:clamp(2.1rem,5vw,4rem);font-weight:800;letter-spacing:-.035em;line-height:1.04;max-width:13em}
 .story h2 .r{color:var(--red)}
 .story p{margin-top:22px;max-width:32em;color:#c9cad0;font-size:1.02rem}
 .story .meta{margin-top:38px;display:flex;gap:46px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:26px}
@@ -223,7 +219,7 @@ section.sec{padding:clamp(76px,10vw,140px) 0}
   repeating-linear-gradient(90deg,transparent,transparent 86px,var(--hair) 86px,var(--hair) 87px);
   -webkit-mask-image:radial-gradient(74% 80% at 50% 46%,#000,transparent 78%);
           mask-image:radial-gradient(74% 80% at 50% 46%,#000,transparent 78%);opacity:.7}
-.final h2{position:relative;color:var(--ink);font-size:clamp(2.4rem,7vw,5rem);font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.final h2{position:relative;color:var(--ink);font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;letter-spacing:-.035em;line-height:1.0}
 .final p{position:relative;color:var(--grey);margin:24px auto 0;max-width:30em;font-size:1.04rem}
 .final .btn-solid{position:relative;margin-top:40px}
 
