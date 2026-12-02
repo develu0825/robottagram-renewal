@@ -1,0 +1,8 @@
+# build/temp
+*.b64
+*.tmp
+.playwright-mcp/
+.omc/
+
+# reference image (not for distribution)
+docs/proposal/제안서 디자인.jpg
