@@ -64,9 +64,33 @@
   var lastFocus=null;
   function open(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.classList.add('show');document.body.classList.add('modal-open');var i=modal.querySelector('select,input');if(i&&!reduce)setTimeout(function(){i.focus();},260);}
   function close(){modal.classList.remove('show');document.body.classList.remove('modal-open');setTimeout(function(){modal.classList.remove('sent');var f=modal.querySelector('form');if(f)f.reset();},300);if(lastFocus)lastFocus.focus();}
-  document.querySelectorAll('a[href$="#trial"]').forEach(function(a){a.addEventListener('click',open);});
+  document.querySelectorAll('a[href$="#trial"]').forEach(function(a){
+    if(a.textContent.trim()==='카카오')return; // 카카오 버튼은 폼이 아니라 채널 선택창으로
+    a.addEventListener('click',open);
+  });
   modal.addEventListener('click',function(e){if(e.target.hasAttribute('data-close'))close();});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('show'))close();});
+
+  // ===== 카카오톡 상담: 캠퍼스(채널) 선택창 =====
+  var KCH_INCHEON='http://pf.kakao.com/_XjKTn/chat',KCH_GIMPO='http://pf.kakao.com/_PenDn/chat';
+  var kmodal=document.createElement('div');
+  kmodal.className='modal';kmodal.setAttribute('role','dialog');kmodal.setAttribute('aria-modal','true');kmodal.setAttribute('aria-label','카카오톡 상담');
+  var kbtn='display:block;text-align:center;padding:15px 18px;border-radius:12px;background:#FEE500;color:#191600;font-family:var(--head);font-weight:700;font-size:1rem';
+  kmodal.innerHTML='<div class="ov" data-kclose></div>'
+   +'<div class="panel">'
+   +'<button class="x" data-kclose aria-label="닫기">&times;</button>'
+   +'<div class="mlab">KakaoTalk</div><h3>카카오톡 상담</h3>'
+   +'<p class="sub">상담하실 캠퍼스를 선택하면 카카오톡 채널로 연결됩니다.</p>'
+   +'<div style="display:grid;gap:12px;margin-top:22px">'
+   +'<a class="kch-btn" style="'+kbtn+'" href="'+KCH_INCHEON+'" target="_blank" rel="noopener">인천 캠퍼스 채널</a>'
+   +'<a class="kch-btn" style="'+kbtn+'" href="'+KCH_GIMPO+'" target="_blank" rel="noopener">김포 캠퍼스 채널</a>'
+   +'</div>'
+   +'</div>';
+  document.body.appendChild(kmodal);
+  function kopen(e){if(e)e.preventDefault();kmodal.classList.add('show');document.body.classList.add('modal-open');}
+  function kclose(){kmodal.classList.remove('show');document.body.classList.remove('modal-open');}
+  kmodal.addEventListener('click',function(e){if(e.target.hasAttribute('data-kclose')){kclose();return;}if(e.target.closest('.kch-btn'))setTimeout(kclose,60);});
+  [].forEach.call(document.querySelectorAll('a'),function(a){if(!a.closest('.modal')&&a.textContent.trim()==='카카오')a.addEventListener('click',kopen);});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){if(modal.classList.contains('show'))close();if(kmodal.classList.contains('show'))kclose();}});
   var form=modal.querySelector('#trialForm');
   function succeed(){modal.classList.add('sent');modal.querySelector('.panel').scrollTop=0;}
   form.addEventListener('submit',function(e){e.preventDefault();
