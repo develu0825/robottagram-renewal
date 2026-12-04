@@ -43,6 +43,7 @@ module.exports = async function handler(req, res) {
       redirect_uri: redirectUri,
       code,
     });
+    if (process.env.KAKAO_CLIENT_SECRET) body.append('client_secret', process.env.KAKAO_CLIENT_SECRET);
     const r = await fetch('https://kauth.kakao.com/oauth/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

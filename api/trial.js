@@ -54,6 +54,7 @@ async function getAccessToken() {
   const rt = process.env.KAKAO_REFRESH_TOKEN;
   if (!key || !rt) throw new Error('config: KAKAO_REST_API_KEY / KAKAO_REFRESH_TOKEN 미설정');
   const body = new URLSearchParams({ grant_type: 'refresh_token', client_id: key, refresh_token: rt });
+  if (process.env.KAKAO_CLIENT_SECRET) body.append('client_secret', process.env.KAKAO_CLIENT_SECRET);
   const r = await fetch(KAKAO_TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
