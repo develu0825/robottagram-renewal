@@ -23,10 +23,10 @@ const KAKAO_MEMO_URL = 'https://kapi.kakao.com/v2/api/talk/memo/default/send';
 const SITE_URL = 'https://develu0825.github.io/robottagram-renewal/';
 
 // ---- CORS (홈페이지 도메인 + 로컬 테스트만 허용) --------------------------
-const ALLOWED_ORIGIN = 'https://develu0825.github.io';
+const ALLOWED_ORIGINS = ['https://develu0825.github.io', 'https://robottagram.com', 'https://www.robottagram.com'];
 function resolveOrigin(o) {
   if (!o) return null;
-  if (o === ALLOWED_ORIGIN) return o;
+  if (ALLOWED_ORIGINS.includes(o)) return o;
   if (/^http:\/\/localhost(:\d+)?$/.test(o)) return o;
   if (/^http:\/\/127\.0\.0\.1(:\d+)?$/.test(o)) return o;
   return null;
@@ -134,6 +134,6 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 200, { ok: true });
   } catch (e) {
     console.error('[kakao-memo] 전송 실패:', e && (e.message || e));
-    return sendJson(res, 502, { ok: false, error: '카톡 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.', detail: String((e && e.message) || e) });
+    return sendJson(res, 502, { ok: false, error: '카톡 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.' });
   }
 };

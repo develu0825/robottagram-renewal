@@ -2,7 +2,7 @@
   // 체험신청 → 업체 카카오(알림톡)로 전송하는 백엔드 주소.
   // Vercel 배포 후 발급된 주소로 채워주세요. 예: 'https://robottagram.vercel.app/api/trial'
   // 비워두면(미설정) 기존처럼 접수 화면만 표시됩니다.
-  var TRIAL_ENDPOINT=window.TRIAL_ENDPOINT||'';
+  var TRIAL_ENDPOINT=window.TRIAL_ENDPOINT||'https://robottagram-renewal.vercel.app/api/trial';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(function(){document.body.classList.add('loaded');});
   var hdr=document.getElementById('hdr');
