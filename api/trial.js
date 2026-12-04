@@ -134,6 +134,6 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 200, { ok: true });
   } catch (e) {
     console.error('[kakao-memo] 전송 실패:', e && (e.message || e));
-    return sendJson(res, 502, { ok: false, error: '카톡 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.' });
+    return sendJson(res, 502, { ok: false, error: '카톡 전송에 실패했습니다. 잠시 후 다시 시도해 주세요.', detail: String((e && e.message) || e) });
   }
 };
