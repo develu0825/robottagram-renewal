@@ -433,7 +433,8 @@ h1.title,.phero h1,.sec h2,.story h2,.final h2,.mani .big,.cc .nm,.stat .n,.moda
 .wordmark span{display:inline-block;opacity:0;transform:translateY(46%) rotate(5deg);animation:letterIn .72s var(--ease) forwards;animation-delay:calc(var(--i)*.06s + .15s)}
 .wordmark .r{color:var(--red)}
 @keyframes letterIn{to{opacity:1;transform:none}}
-.hc-tag{line-height:1.5;margin-top:24px;font-size:clamp(1.05rem,2vw,1.45rem);color:#e7e7ef;font-weight:500;opacity:0;animation:hcUp .9s 1.0s var(--ease) forwards}
+.hc-tag{line-height:1.4;margin-top:26px;font-size:clamp(1.25rem,2.6vw,1.9rem);color:#fff;font-weight:700;letter-spacing:-.01em;opacity:0;animation:hcUp .9s 1.0s var(--ease) forwards}
+.hc-sub{line-height:1.5;margin-top:14px;font-size:clamp(.98rem,1.7vw,1.2rem);color:#cfcfda;font-weight:500;opacity:0;animation:hcUp .9s 1.12s var(--ease) forwards}
 .hc-cta{display:flex;gap:16px;justify-content:center;margin-top:36px;flex-wrap:wrap;opacity:0;animation:hcUp .9s 1.25s var(--ease) forwards}
 .hc-cta .ghost{display:inline-flex;align-items:center;gap:10px;color:#fff;font-family:var(--head);font-weight:700;font-size:.98rem;padding:15px 26px;border:1.5px solid rgba(255,255,255,.5);border-radius:100px;transition:background .2s,border-color .2s}
 .hc-cta .ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
@@ -442,7 +443,7 @@ h1.title,.phero h1,.sec h2,.story h2,.final h2,.mani .big,.cc .nm,.stat .n,.moda
 .hc-scroll span{display:block;width:1px;height:30px;background:rgba(255,255,255,.5);animation:scrollLine 1.8s 2s ease-in-out infinite;transform-origin:top}
 @keyframes scrollLine{0%,100%{transform:scaleY(.3);opacity:.3}50%{transform:scaleY(1);opacity:1}}
 @media(max-width:600px){.hero-cinema{height:92vh;height:90dvh}}
-@media(prefers-reduced-motion:reduce){.hero-cinema .bg{animation:none;transform:none}.wordmark span,.hc-eyebrow,.hc-tag,.hc-cta,.hc-scroll{opacity:1!important;transform:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hero-cinema .bg{animation:none;transform:none}.wordmark span,.hc-eyebrow,.hc-tag,.hc-sub,.hc-cta,.hc-scroll{opacity:1!important;transform:none!important;animation:none!important}}
 
 /* header turns light over the dark hero (index only) */
 .logo .l-w{display:none}
