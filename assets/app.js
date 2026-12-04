@@ -1,4 +1,8 @@
 (function(){
+  // 체험신청 → 업체 카카오(알림톡)로 전송하는 백엔드 주소.
+  // Vercel 배포 후 발급된 주소로 채워주세요. 예: 'https://robottagram.vercel.app/api/trial'
+  // 비워두면(미설정) 기존처럼 접수 화면만 표시됩니다.
+  var TRIAL_ENDPOINT=window.TRIAL_ENDPOINT||'';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   requestAnimationFrame(function(){document.body.classList.add('loaded');});
   var hdr=document.getElementById('hdr');
@@ -50,7 +54,7 @@
    +'<label class="consent"><input type="checkbox" name="agree" required><span>체험수업 상담 및 일정 안내를 위한 개인정보 수집·이용에 동의합니다.</span></label>'
    +'<button class="sub-btn" type="submit">체험수업 신청하기</button>'
    +'</form>'
-   +'<div class="alt"><a class="call" href="tel:0325551225">전화 상담</a><a class="kakao" href="tel:0318049343">카카오 상담</a></div>'
+   +'<div class="alt"><a class="call" href="tel:0325551225">인천 032-555-1225</a><a class="call" href="tel:0318049343">김포 031-8049-3443</a></div>'
    +'<p class="mnote">수업 중에는 전화 연결이 어려울 수 있어요. 신청을 남겨주시면 확인 후 연락드립니다.</p>'
    +'</div>'
    +'<div class="done"><div class="ic"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 13l5 5 11-11"/></svg></div>'
@@ -64,10 +68,22 @@
   modal.addEventListener('click',function(e){if(e.target.hasAttribute('data-close'))close();});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('show'))close();});
   var form=modal.querySelector('#trialForm');
+  function succeed(){modal.classList.add('sent');modal.querySelector('.panel').scrollTop=0;}
   form.addEventListener('submit',function(e){e.preventDefault();
     var req=['campus','name','age','phone','date','time'];
     for(var i=0;i<req.length;i++){var el=form[req[i]];if(!el.value.trim()){el.focus();el.reportValidity&&el.reportValidity();return;}}
     if(!form.agree.checked){form.agree.focus();return;}
-    modal.classList.add('sent');modal.querySelector('.panel').scrollTop=0;
+    // 백엔드 미설정 시: 기존처럼 접수 화면만 표시(사이트는 계속 동작)
+    if(!TRIAL_ENDPOINT){succeed();return;}
+    var btn=form.querySelector('.sub-btn');var label=btn.textContent;
+    btn.disabled=true;btn.textContent='전송 중…';
+    var data={campus:form.campus.value,name:form.name.value.trim(),age:form.age.value.trim(),
+      phone:form.phone.value.trim(),date:form.date.value,time:form.time.value,
+      course:form.course.value,memo:form.memo.value.trim()};
+    fetch(TRIAL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.ok?r.json():Promise.reject(r);})
+      .then(function(res){if(res&&res.ok)succeed();else return Promise.reject(res);})
+      .catch(function(){alert('죄송합니다. 신청 전송에 실패했어요.\n전화로 문의해 주세요 — 인천 032-555-1225 / 김포 031-8049-3443');})
+      .then(function(){btn.disabled=false;btn.textContent=label;});
   });
 })();

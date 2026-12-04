@@ -1,0 +1,12 @@
+{
+  "name": "robottagram-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "로보타그램 무료체험 신청 알림톡(SOLAPI) 서버리스 함수",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "solapi": "^6.1.0"
+  }
+}
